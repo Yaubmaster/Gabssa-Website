@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Llamadas KFC · Grupo GABSSA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" type="image/png" href="/assets/logo-gabssa.png">
+<style>
+@font-face { font-family: 'Archivo'; font-weight: 400 900; font-stretch: 100% 125%; font-display: swap; src: url(/assets/crevolution/archivo-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url(/assets/crevolution/poppins-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url(/assets/crevolution/poppins-600-latin.woff2) format('woff2'); }
+:root {
+  --bg: #0A0A0A; --panel: #121212; --panel-2: #181818; --line: #262626; --line-2: #333;
+  --ink: #F2F0ED; --ink-2: #B5B2AE; --ink-3: #8f8c88; --accent: #FF3B14; --ok: #3ddc97; --warn: #ffb547;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Poppins', 'Helvetica Neue', sans-serif; font-size: 15px; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+.gx { font-family: 'Archivo', sans-serif; font-stretch: 125%; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { height: 34px; width: auto; display: block; }
+.brand .sep { width: 1px; height: 28px; background: var(--line-2); }
+.brand .t { font-size: 12px; font-weight: 800; letter-spacing: .2em; color: var(--ink-2); }
+.who { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-3); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 6px; border: 1.5px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .12em; font-family: 'Archivo', sans-serif; font-stretch: 125%; }
+.btn:hover { border-color: var(--ink-3); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #0A0A0A; font-weight: 900; }
+.btn-primary:hover { border-color: var(--accent); filter: brightness(1.08); }
+
+.center { min-height: calc(100vh - 140px); display: flex; align-items: center; justify-content: center; padding: 40px 16px; }
+.card { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+.card .logos { display: flex; align-items: center; gap: 14px; }
+.card .logos img { height: 40px; width: auto; }
+.card h1 { margin: 0; font-size: 24px; font-weight: 600; }
+.card p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+label.f { display: flex; flex-direction: column; gap: 8px; }
+label.f span { font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--ink-3); font-family: 'Archivo', sans-serif; font-stretch: 125%; }
+input.in { background: var(--panel-2); border: 1.5px solid var(--line-2); border-radius: 6px; color: var(--ink); padding: 10px 14px; min-height: 44px; width: 100%; color-scheme: dark; }
+input.in:focus { outline: none; border-color: var(--accent); }
+.msg { margin: 0; font-size: 14px; color: #FF8A73; }
+
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px 0 18px; }
+.head h1 { margin: 0; font-size: clamp(26px, 3.4vw, 36px); font-weight: 600; }
+.head .sub { margin: 6px 0 0; color: var(--ink-3); font-size: 13px; }
+.filtros { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 16px; }
+.filtros label.f { min-width: 150px; }
+.filtros label.f.q { flex: 1 1 240px; max-width: 360px; }
+
+.table-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--ink-3); padding: 12px 14px; border-bottom: 1px solid var(--line); font-family: 'Archivo', sans-serif; font-stretch: 125%; white-space: nowrap; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td, tbody tr:focus td { background: var(--panel-2); outline: none; }
+tbody tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; font-family: 'Archivo', sans-serif; font-stretch: 125%; }
+.pill.ok { border-color: var(--ok); color: var(--ok); }
+.pill.warn { border-color: var(--warn); color: var(--warn); }
+.muted { color: var(--ink-3); }
+.empty { padding: 48px 20px; text-align: center; color: var(--ink-3); }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; color: var(--ink-3); font-size: 13px; flex-wrap: wrap; }
+.pager .btns { display: flex; gap: 8px; }
+
+.shade { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 20; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(620px, 100%); background: var(--panel); border-left: 1px solid var(--line); z-index: 21; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+.drawer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.drawer h2 { margin: 6px 0 0; font-size: 22px; font-weight: 600; }
+.drawer h3 { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--ink-3); font-family: 'Archivo', sans-serif; font-stretch: 125%; }
+dl { margin: 0; display: grid; grid-template-columns: 130px 1fr; gap: 8px 14px; font-size: 14px; }
+dt { color: var(--ink-3); }
+dd { margin: 0; word-break: break-word; }
+audio { width: 100%; color-scheme: dark; }
+.pedido { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--panel-2); display: flex; flex-direction: column; gap: 10px; }
+.pedido ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.pedido ul ul { color: var(--ink-2); font-size: 13px; }
+.pedido .tot { display: flex; justify-content: space-between; font-size: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
+.turnos { display: flex; flex-direction: column; gap: 10px; }
+.turno { max-width: 88%; padding: 10px 12px; border-radius: 10px; font-size: 14px; line-height: 1.5; background: var(--panel-2); border: 1px solid var(--line); }
+.turno.cliente { align-self: flex-end; background: rgba(255, 59, 20, .10); border-color: rgba(255, 59, 20, .35); }
+.turno .q { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; letter-spacing: .12em; color: var(--ink-3); margin-bottom: 4px; font-family: 'Archivo', sans-serif; font-stretch: 125%; }
+.turno .q button { background: none; border: none; color: var(--ink-3); cursor: pointer; padding: 0; font: inherit; }
+.turno .q button:hover { color: var(--ink); }
+
+.foot { border-top: 1px solid var(--line); margin-top: 40px; }
+.foot .wrap { padding-top: 18px; padding-bottom: 18px; font-size: 12px; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  td { border: none; padding: 4px 14px; }
+  td[data-k]::before { content: attr(data-k); display: block; font-size: 10px; letter-spacing: .14em; color: var(--ink-3); font-family: 'Archivo', sans-serif; font-stretch: 125%; }
+  dl { grid-template-columns: 1fr; gap: 2px; }
+  dd { margin-bottom: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img src="/assets/crevolution/logo-grupo-gabssa.png" alt="Grupo GABSSA">
+      <span class="sep" aria-hidden="true"></span>
+      <img src="/assets/client-kfc.png" alt="KFC">
+      <span class="t gx">LLAMADAS</span>
+    </div>
+    <div class="who" id="who" hidden>
+      <button class="btn" type="button" id="btn-out">SALIR</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="center" id="v-login" hidden>
+    <form class="card" id="f-login">
+      <div class="logos"><img src="/assets/crevolution/logo-grupo-gabssa.png" alt="Grupo GABSSA"><img src="/assets/client-kfc.png" alt="KFC"></div>
+      <h1>Consulta de llamadas</h1>
+      <p>Escucha las llamadas de pedidos de KFC, con su transcripción y el pedido que se registró.</p>
+      <label class="f"><span>CORREO</span><input class="in" type="email" name="correo" autocomplete="username" required></label>
+      <label class="f"><span>CONTRASEÑA</span><input class="in" type="password" name="contrasena" autocomplete="current-password" required></label>
+      <p class="msg" id="login-msg" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit" id="login-btn">ENTRAR</button>
+    </form>
+  </section>
+
+  <section class="wrap" id="v-list" hidden>
+    <div class="head">
+      <div>
+        <h1>Llamadas</h1>
+        <p class="sub">Horario de la Ciudad de México. El teléfono del cliente se muestra solo con sus últimos 4 dígitos.</p>
+      </div>
+    </div>
+    <form class="filtros" id="f-filtros">
+      <label class="f"><span>DESDE</span><input class="in" type="date" name="desde" required></label>
+      <label class="f"><span>HASTA</span><input class="in" type="date" name="hasta" required></label>
+      <label class="f q"><span>BUSCAR</span><input class="in" type="search" name="q" placeholder="Folio (GB-000133) o últimos 4 dígitos" maxlength="40"></label>
+      <button class="btn btn-primary" type="submit">BUSCAR</button>
+    </form>
+    <p class="msg" id="list-msg" role="alert" hidden></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>FECHA</th><th>DURACIÓN</th><th>TELÉFONO</th><th>PEDIDO</th><th>RESULTADO</th><th>AUDIO</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+    <div class="pager">
+      <span id="pager-info"></span>
+      <div class="btns">
+        <button class="btn" type="button" id="btn-prev">ANTERIOR</button>
+        <button class="btn" type="button" id="btn-next">SIGUIENTE</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Detalle de la llamada" tabindex="-1">
+  <div class="drawer-top">
+    <div><span class="mono" id="d-fecha"></span><h2 id="d-titulo"></h2></div>
+    <button class="btn" type="button" id="d-close">CERRAR</button>
+  </div>
+  <dl id="d-datos"></dl>
+  <section id="d-audio-box">
+    <h3>GRABACIÓN</h3>
+    <p class="muted" id="d-audio-msg"></p>
+    <audio id="d-audio" controls preload="auto" hidden></audio>
+  </section>
+  <section id="d-pedidos-box" hidden>
+    <h3>PEDIDO</h3>
+    <div id="d-pedidos"></div>
+  </section>
+  <section>
+    <h3>TRANSCRIPCIÓN</h3>
+    <div class="turnos" id="d-turnos"></div>
+  </section>
+</aside>
+
+<footer class="foot">
+  <div class="wrap">Grupo GABSSA · Uso exclusivo de KFC México</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var API = '/prb/api';
+  var PORTAL = 'prb';
+  var LLAVE = 'gabssa-prb-sesion';
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ── sesión (en esta pestaña) ─────────────────────────────────────────────
+  function sesion() { try { return JSON.parse(sessionStorage.getItem(LLAVE) || 'null'); } catch (e) { return null; } }
+  function guardar(s) { if (s) sessionStorage.setItem(LLAVE, JSON.stringify(s)); else sessionStorage.removeItem(LLAVE); }
+
+  function pedir(cuerpo, conSesion, comoBlob) {
+    var h = { 'Content-Type': 'application/json' };
+    var s = sesion();
+    if (conSesion && s) h.Authorization = 'Bearer ' + s.token;
+    cuerpo.portal = PORTAL;
+    return fetch(API, { method: 'POST', headers: h, body: JSON.stringify(cuerpo), credentials: 'omit' }).then(function (r) {
+      if (r.ok) return comoBlob ? r.blob() : r.json();
+      return r.json().catch(function () { return {}; }).then(function (e) {
+        var err = new Error(e.message || 'No se pudo completar la consulta. Intenta de nuevo.');
+        err.status = r.status;
+        throw err;
+      });
+    });
+  }
+
+  var renovando = null;
+  function renovar() {
+    var s = sesion();
+    if (!s || !s.refresh) return Promise.reject(Object.assign(new Error('Tu sesión terminó. Vuelve a entrar.'), { status: 401 }));
+    if (!renovando) {
+      renovando = pedir({ accion: 'renovar', refresh: s.refresh }, false)
+        .then(function (n) { guardar(n); return n; })
+        .finally(function () { renovando = null; });
+    }
+    return renovando;
+  }
+
+  // Con sesión: si el token vence (o está por vencer), se renueva y se repite una vez.
+  function api(cuerpo, comoBlob) {
+    var s = sesion();
+    var antes = s && s.vence && s.vence * 1000 - Date.now() < 60000 ? renovar() : Promise.resolve();
+    return antes.then(function () { return pedir(cuerpo, true, comoBlob); }).catch(function (e) {
+      if (e.status !== 401) throw e;
+      return renovar().then(function () { return pedir(cuerpo, true, comoBlob); });
+    }).catch(function (e) {
+      if (e.status === 401) salir(e.message);
+      throw e;
+    });
+  }
+
+  // ── fechas (CDMX = UTC-6 todo el año) ────────────────────────────────────
+  var TZ = 'America/Mexico_City';
+  function hoyMx(diasAtras) {
+    var d = new Date(Date.now() - (diasAtras || 0) * 86400000);
+    return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  }
+  var fmtFecha = new Intl.DateTimeFormat('es-MX', { timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  function fecha(iso) { return iso ? fmtFecha.format(new Date(iso)) : '—'; }
+  function dur(s) {
+    if (s == null) return '—';
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function pesos(n) { return n == null ? '—' : '$' + Number(n).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  var ESTATUS = { enviado: ['Enviado a sucursal', 'ok'], error: ['No llegó a sucursal', 'warn'], pendiente: ['Pendiente', ''] };
+  var TIPO = { domicilio: 'A domicilio', recoger: 'Para recoger', mesa: 'En mesa' };
+
+  function el(tag, attrs, hijos) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k]; else if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    (hijos || []).forEach(function (h) { if (h) n.appendChild(h); });
+    return n;
+  }
+
+  // ── vistas ───────────────────────────────────────────────────────────────
+  function mostrar(v) {
+    $('v-login').hidden = v !== 'login';
+    $('v-list').hidden = v !== 'list';
+    $('who').hidden = v !== 'list';
+  }
+  function salir(msg) {
+    guardar(null);
+    cerrarDetalle();
+    mostrar('login');
+    var m = $('login-msg');
+    m.hidden = !msg; m.textContent = msg || '';
+  }
+
+  $('f-login').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = ev.target, b = $('login-btn'), m = $('login-msg');
+    b.disabled = true; m.hidden = true;
+    pedir({ accion: 'entrar', correo: f.correo.value, contrasena: f.contrasena.value }, false)
+      .then(function (s) { guardar(s); f.contrasena.value = ''; entrar(); })
+      .catch(function (e) { m.textContent = e.message; m.hidden = false; })
+      .finally(function () { b.disabled = false; });
+  });
+  $('btn-out').addEventListener('click', function () { salir(); });
+
+  // ── lista ────────────────────────────────────────────────────────────────
+  var pagina = 0, total = 0, porPagina = 50, filtros = null;
+
+  function entrar() {
+    mostrar('list');
+    var f = $('f-filtros');
+    if (!f.desde.value) { f.desde.value = hoyMx(6); f.hasta.value = hoyMx(0); }
+    buscar(0);
+  }
+
+  $('f-filtros').addEventListener('submit', function (ev) { ev.preventDefault(); buscar(0); });
+  $('btn-prev').addEventListener('click', function () { if (pagina > 0) buscar(pagina - 1, true); });
+  $('btn-next').addEventListener('click', function () { if ((pagina + 1) * porPagina < total) buscar(pagina + 1, true); });
+
+  function buscar(p, mismaBusqueda) {
+    var f = $('f-filtros'), m = $('list-msg');
+    if (!mismaBusqueda) {
+      if (f.hasta.value < f.desde.value) { m.textContent = 'La fecha «hasta» va después de «desde».'; m.hidden = false; return; }
+      filtros = { desde: f.desde.value + 'T00:00:00-06:00', hasta: f.hasta.value + 'T23:59:59.999-06:00', q: f.q.value.trim() || null };
+    }
+    m.hidden = true;
+    pagina = p;
+    $('rows').textContent = '';
+    var vacio = $('empty'); vacio.hidden = false; vacio.textContent = 'Cargando…';
+    api({ accion: 'lista', desde: filtros.desde, hasta: filtros.hasta, q: filtros.q, pagina: p }).then(function (r) {
+      total = r.total; porPagina = r.por_pagina || 50;
+      pintar(r.filas || []);
+    }).catch(function (e) {
+      vacio.textContent = '';
+      vacio.hidden = true;
+      if (e.status !== 401) { m.textContent = e.message; m.hidden = false; }
+    });
+  }
+
+  function pintar(filas) {
+    var body = $('rows'), vacio = $('empty');
+    vacio.hidden = filas.length > 0;
+    vacio.textContent = filas.length ? '' : 'No hay llamadas con esos filtros.';
+    filas.forEach(function (c) {
+      var folios = (c.pedidos || []).map(function (p) { return p.folio + ' · ' + pesos(p.total); }).join('\n');
+      var res = c.transferida ? el('span', { class: 'pill warn', text: 'Transferida' })
+        : (c.pedidos || []).length ? el('span', { class: 'pill ok', text: 'Pedido' })
+        : el('span', { class: 'muted', text: c.tipificacion || (c.estado === 'no_contesto' ? 'Sin conectar' : '—') });
+      var tr = el('tr', { tabindex: '0' }, [
+        el('td', { 'data-k': 'FECHA', text: fecha(c.inicio) }),
+        el('td', { 'data-k': 'DURACIÓN', class: 'mono', text: dur(c.duracion_s) }),
+        el('td', { 'data-k': 'TELÉFONO', class: 'mono', text: c.telefono || '—' }),
+        el('td', { 'data-k': 'PEDIDO', class: 'mono', text: folios || '—', style: 'white-space: pre-line' }),
+        el('td', { 'data-k': 'RESULTADO' }, [res]),
+        el('td', { 'data-k': 'AUDIO', class: 'muted', text: c.audio ? 'Sí' : 'No' }),
+      ]);
+      tr.addEventListener('click', function () { abrir(c.id); });
+      tr.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') abrir(c.id); });
+      body.appendChild(tr);
+    });
+    var desde = total ? pagina * porPagina + 1 : 0, hasta = Math.min(total, (pagina + 1) * porPagina);
+    $('pager-info').textContent = total ? desde + '–' + hasta + ' de ' + total.toLocaleString('es-MX') + ' llamadas' : '';
+    $('btn-prev').disabled = pagina === 0;
+    $('btn-next').disabled = hasta >= total;
+  }
+
+  // ── detalle ──────────────────────────────────────────────────────────────
+  var urlAudio = null, abierta = null;
+  function cerrarDetalle() {
+    abierta = null;
+    $('drawer').hidden = true; $('shade').hidden = true;
+    var a = $('d-audio'); a.pause(); a.removeAttribute('src'); a.load();
+    if (urlAudio) { URL.revokeObjectURL(urlAudio); urlAudio = null; }
+  }
+  $('d-close').addEventListener('click', cerrarDetalle);
+  $('shade').addEventListener('click', cerrarDetalle);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('drawer').hidden) cerrarDetalle(); });
+
+  function dato(dl, k, v) { dl.appendChild(el('dt', { text: k })); dl.appendChild(el('dd', { text: v })); }
+
+  function abrir(id) {
+    cerrarDetalle();
+    abierta = id;
+    $('drawer').hidden = false; $('shade').hidden = false; $('drawer').focus();
+    $('d-fecha').textContent = ''; $('d-titulo').textContent = 'Cargando…';
+    $('d-datos').textContent = ''; $('d-turnos').textContent = ''; $('d-pedidos').textContent = '';
+    $('d-pedidos-box').hidden = true; $('d-audio').hidden = true; $('d-audio-msg').textContent = '';
+    api({ accion: 'llamada', id: id }).then(function (c) {
+      if (abierta !== id) return;
+      $('d-fecha').textContent = fecha(c.inicio);
+      $('d-titulo').textContent = 'Cliente ' + (c.telefono || 'sin número');
+      var dl = $('d-datos');
+      dato(dl, 'Duración', dur(c.duracion_s));
+      dato(dl, 'Resultado', c.transferida ? 'Transferida a un asesor' : (c.pedidos.length ? 'Pedido registrado' : (c.tipificacion || '—')));
+      pintarPedidos(c.pedidos || []);
+      pintarTurnos(c.turnos || []);
+      if (c.audio) cargarAudio(id); else $('d-audio-msg').textContent = 'Esta llamada no tiene grabación.';
+    }).catch(function (e) {
+      if (abierta === id) $('d-titulo').textContent = e.message;
+    });
+  }
+
+  function cargarAudio(id) {
+    $('d-audio-msg').textContent = 'Cargando grabación…';
+    api({ accion: 'audio', id: id }, true).then(function (blob) {
+      if (abierta !== id) return;
+      urlAudio = URL.createObjectURL(blob);
+      var a = $('d-audio'); a.src = urlAudio; a.hidden = false;
+      $('d-audio-msg').textContent = '';
+    }).catch(function (e) {
+      if (abierta === id) $('d-audio-msg').textContent = e.message;
+    });
+  }
+
+  function pintarPedidos(pedidos) {
+    var box = $('d-pedidos');
+    $('d-pedidos-box').hidden = !pedidos.length;
+    pedidos.forEach(function (p) {
+      var est = ESTATUS[p.estatus] || [p.estatus || '—', ''];
+      var lineas = el('ul', null, (p.lineas || []).map(function (l) {
+        var ops = (l.opciones || []).map(function (o) { return el('li', { text: (o.cantidad > 1 ? o.cantidad + ' × ' : '') + o.opcion }); });
+        return el('li', null, [
+          document.createTextNode((l.cantidad || 1) + ' × ' + l.nombre + '  ' + pesos(l.subtotal)),
+          ops.length ? el('ul', null, ops) : null,
+        ]);
+      }));
+      var totales = el('div', { class: 'tot' }, [el('span', { text: 'Total' }), el('strong', { text: pesos(p.total) })]);
+      var dl = el('dl');
+      dato(dl, 'Folio', p.folio);
+      dato(dl, 'Tipo', TIPO[p.tipo] || p.tipo || '—');
+      dato(dl, 'Sucursal', p.sucursal || '—');
+      dato(dl, 'Pago', p.pago || '—');
+      if (Number(p.envio)) dato(dl, 'Envío', pesos(p.envio));
+      if (Number(p.descuento)) dato(dl, 'Descuento', '−' + pesos(p.descuento));
+      box.appendChild(el('div', { class: 'pedido' }, [
+        el('div', null, [el('span', { class: 'pill ' + est[1], text: est[0] })]), dl, lineas, totales,
+      ]));
+    });
+  }
+
+  function pintarTurnos(turnos) {
+    var box = $('d-turnos');
+    if (!turnos.length) { box.appendChild(el('p', { class: 'muted', text: 'Sin transcripción.' })); return; }
+    turnos.forEach(function (t) {
+      var ir = el('button', { type: 'button', text: dur(Math.floor((t.ms || 0) / 1000)), title: 'Escuchar desde aquí' });
+      ir.addEventListener('click', function () {
+        var a = $('d-audio');
+        if (a.hidden) return;
+        a.currentTime = (t.ms || 0) / 1000; a.play();
+      });
+      box.appendChild(el('div', { class: 'turno ' + t.quien }, [
+        el('div', { class: 'q' }, [el('span', { text: t.quien === 'agente' ? 'AGENTE' : 'CLIENTE' }), ir]),
+        el('div', { text: t.texto || '' }),
+      ]));
+    });
+  }
+
+  // ── arranque ─────────────────────────────────────────────────────────────
+  if (sesion()) entrar(); else mostrar('login');
+})();
+</script>
+</body>
+</html>
